@@ -38,3 +38,9 @@ if ($files.Count -eq 0) {
 }
 
 Write-Host "Selected JPG files have been rotated $rotateAngle degrees $rotateDir."
+
+# Auto-close this PowerShell window when done.
+$closeInSeconds = 3
+Write-Host "Done. Closing in $closeInSeconds seconds..."
+Start-Sleep -Seconds $closeInSeconds
+Stop-Process -Id $PID -Force
